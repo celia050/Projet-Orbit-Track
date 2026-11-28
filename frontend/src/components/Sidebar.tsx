@@ -1,5 +1,7 @@
 import {
   Planet,
+  CloudSun,
+  Calendar,
   House,
   Compass,
   UsersThree,
@@ -18,6 +20,8 @@ import { useState } from 'react'
 import './Sidebar.css'
 
 export type NavigationPage =
+  | 'weather'
+  | 'calendar'
   | 'home'
   | 'events'
   | 'outings'
@@ -53,10 +57,12 @@ export default function Sidebar({
     { id: 'home', label: 'Accueil', icon: House },
     { id: 'events', label: 'Phénomènes astronomiques', icon: Compass },
     { id: 'outings', label: 'Sorties et carte', icon: UsersThree },
+    { id: 'weather', label: 'Météo astronomique', icon: CloudSun },
     { id: 'articles', label: 'Articles', icon: Newspaper },
   ] as const
 
   const personal = [
+    { id: 'calendar', label: 'Mon calendrier', icon: Calendar },
     { id: 'notifications', label: 'Notifications', icon: Bell },
     { id: 'alerts', label: 'Mes alertes', icon: Alarm },
   ] as const
