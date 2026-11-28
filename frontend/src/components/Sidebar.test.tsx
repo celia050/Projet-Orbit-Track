@@ -10,7 +10,7 @@ it('navigue et ferme le menu mobile', () => {
   fireEvent.click(screen.getByLabelText('Ouvrir le menu'))
   fireEvent.click(screen.getByLabelText('Fermer le menu'))
   fireEvent.click(screen.getByLabelText('Ouvrir le menu'))
-  fireEvent.click(screen.getByRole('button',{name:'Explorer'}))
+  fireEvent.click(screen.getByRole('button',{name:'Sorties et carte'}))
   expect(p.onNavigate).toHaveBeenCalledWith('outings')
   expect(screen.getByLabelText('Ouvrir le menu').getAttribute('aria-expanded')).toBe('false')
   fireEvent.click(screen.getByRole('button',{name:'Articles'}))

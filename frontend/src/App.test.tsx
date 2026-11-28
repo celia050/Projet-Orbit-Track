@@ -34,6 +34,10 @@ vi.mock('./components/HomePage', () => ({
   ),
 }))
 
+vi.mock('./events/EventsPage', () => ({
+  default: () => <h1>Page phénomènes astronomiques</h1>,
+}))
+
 vi.mock('./components/ArticleDuJour', () => ({
   default: () => <h1>Article du jour</h1>,
 }))
@@ -154,7 +158,7 @@ describe('Navigation Orbit Track', () => {
     render(tree(auth()))
     expect(screen.getByText('Page accueil')).toBeInTheDocument()
 
-    click('Explorer')
+    click('Sorties et carte')
     expect(screen.getByText('Page sorties')).toBeInTheDocument()
 
     click('Articles')
@@ -164,6 +168,28 @@ describe('Navigation Orbit Track', () => {
     expect(screen.getByText('Page accueil')).toBeInTheDocument()
     expect(screen.queryByText('Mes alertes')).not.toBeInTheDocument()
     expect(screen.queryByText('Gestion des articles')).not.toBeInTheDocument()
+  })
+
+  it('permet au visiteur de consulter les phénomènes astronomiques', () => {
+    render(tree(auth()))
+
+    click('Phénomènes astronomiques')
+    expect(screen.getByRole('heading', {
+      name: 'Page phénomènes astronomiques',
+    })).toBeInTheDocument()
+
+    expect(screen.queryByText('Page accueil')).not.toBeInTheDocument()
+
+    expect(screen.getByRole('button', {
+      name: 'Phénomènes astronomiques',
+    })).toHaveAttribute('aria-current', 'page')
+
+    click('Sorties et carte')
+    expect(screen.getByText('Page sorties')).toBeInTheDocument()
+    expect(screen.queryByText('Page phénomènes astronomiques')).not.toBeInTheDocument()
+
+    click('Accueil')
+    expect(screen.getByText('Page accueil')).toBeInTheDocument()
   })
 
   it('permet de basculer entre connexion et inscription', () => {
@@ -195,7 +221,7 @@ describe('Navigation Orbit Track', () => {
     click('Connexion accueil')
     expect(screen.getByText('Formulaire connexion')).toBeInTheDocument()
 
-    click('Explorer')
+    click('Sorties et carte')
     click('Participer')
     expect(screen.getByText('Formulaire connexion')).toBeInTheDocument()
   })
@@ -225,7 +251,7 @@ describe('Navigation Orbit Track', () => {
     render(tree(auth({ user: member })))
     await screen.findByText('3')
 
-    click('Explorer')
+    click('Sorties et carte')
     click('Ouvrir forum')
     expect(screen.getByText('Page forum')).toBeInTheDocument()
 
@@ -234,7 +260,7 @@ describe('Navigation Orbit Track', () => {
 
     click('Ouvrir forum')
     click('Accueil')
-    click('Explorer')
+    click('Sorties et carte')
     expect(screen.queryByText('Page forum')).not.toBeInTheDocument()
   })
 
@@ -297,7 +323,7 @@ describe('Navigation Orbit Track', () => {
     render(tree(auth({ user: member })))
 
     await waitFor(() => expect(fetchUnreadCount).toHaveBeenCalled())
-    click('Explorer')
+    click('Sorties et carte')
     expect(screen.getByText('Page sorties')).toBeInTheDocument()
   })
 })

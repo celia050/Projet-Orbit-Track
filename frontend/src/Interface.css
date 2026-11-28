@@ -54,3 +54,166 @@
 @media(max-width:1100px) { .explorer-filters { grid-template-columns: 1fr; } }
 @media(max-width:768px) { .home-page .home-hero { min-height: 340px; } .app-content .card,.app-content .form-card { padding: 16px; } .explorer-filters .form-row { grid-template-columns: 1fr; } .card-actions button { flex: 1 1 auto; } .sidebar:not(.sidebar-open) { visibility: hidden; } }
 @media(prefers-reduced-motion:reduce) { .app-content button { transition: none; } }
+
+/* ===== Phénomènes astronomiques ===== */
+
+.events-page {
+  max-width: 1280px;
+  color: #a3b5d1;
+}
+
+.events-page .events-heading h1 {
+  color: #e8f0ff;
+  font-size: clamp(26px, 3vw, 36px);
+}
+
+.events-page .events-eyebrow {
+  color: #a5a0ff;
+}
+
+.events-page .events-counter {
+  background: linear-gradient(145deg, #192641, #10192d);
+  border-color: #344363;
+  box-shadow: var(--shadow);
+}
+
+.events-page .events-counter strong {
+  color: #a5a0ff;
+}
+
+.events-page .events-filters {
+  padding: 22px;
+  background: #101b32;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+}
+
+.events-page .events-filters select,
+.events-page .events-filters input {
+  background: #0b1426;
+  color: #e8f0ff;
+  color-scheme: dark;
+  border: 1px solid #2a3957;
+  border-radius: 10px;
+}
+
+.events-page .events-filters select:focus,
+.events-page .events-filters input:focus {
+  outline: 2px solid #8b85f7;
+  outline-offset: 2px;
+}
+
+.events-page .events-location {
+  padding: 12px 0;
+}
+
+.events-page .event-card {
+  padding: 22px;
+  background: linear-gradient(145deg, #17233c, #10192d);
+  border: 1px solid #2a3957;
+  border-radius: 18px;
+  transition: border-color .2s, transform .2s;
+}
+
+.events-page .event-card:hover {
+  transform: translateY(-3px);
+  border-color: #7773c9;
+}
+
+.events-page .event-type {
+  background: rgba(139, 133, 247, .12);
+  color: #b8b4ff;
+  border: 1px solid rgba(139, 133, 247, .25);
+  border-radius: 8px;
+}
+
+.events-page .event-card h2 {
+  color: #e8f0ff;
+}
+
+.events-page .event-date {
+  color: #a5baff;
+}
+
+.events-page .event-description {
+  color: #a3b5d1;
+}
+
+.events-page .event-card-bottom button {
+  background: linear-gradient(135deg, #3e65cc, #6551bd);
+  color: white;
+  border: 1px solid #7978d9;
+  border-radius: 9px;
+}
+
+.events-page .event-demo {
+  color: #f2c879;
+}
+
+.events-page .event-modal-backdrop {
+  background: rgba(3, 7, 18, .8);
+  backdrop-filter: blur(8px);
+  z-index: 1000;
+}
+
+.events-page .event-modal {
+  background: #101b32;
+  color: #e8f0ff;
+  border: 1px solid #405074;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, .5);
+  box-sizing: border-box;
+}
+
+.events-page .event-details dt {
+  color: #a5a0ff;
+}
+
+.events-page .recommended-place {
+  background: #172640;
+  border-color: #344363;
+}
+
+.events-page .recommended-place strong {
+  color: #79d9ed;
+}
+
+.events-page .events-error {
+  color: #fca5a5;
+}
+
+.events-page .events-pagination button:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+@media (max-width: 1100px) {
+  .events-page .events-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .events-page .events-grid,
+  .events-page .events-filters {
+    grid-template-columns: 1fr;
+  }
+
+  .events-page .events-counter {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .events-page .event-modal {
+    padding: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .events-page .event-card {
+    transition: none;
+  }
+
+  .events-page .event-card:hover {
+    transform: none;
+  }
+}

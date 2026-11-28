@@ -5,6 +5,7 @@ import ArticleDuJour from './components/ArticleDuJour'
 import AdminArticles from './components/AdminArticles'
 import Sidebar, { type NavigationPage } from './components/Sidebar'
 import HomePage from './components/HomePage'
+import EventsPage from './events/EventsPage'
 import { AlertsPage } from './sorties/AlertsPage'
 import { ForumView } from './sorties/ForumView'
 import { NotificationsPage } from './sorties/NotificationsPage'
@@ -106,6 +107,11 @@ function App() {
                 isAuthenticated={user !== null}
                 onLogin={() => setMode('login')}
               />
+            )}
+
+            {/* Phénomènes astronomiques */}
+            {showPages && page === 'events' && (
+              <EventsPage />
             )}
 
             {/* Notifications */}

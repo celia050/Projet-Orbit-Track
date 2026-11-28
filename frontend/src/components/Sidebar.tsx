@@ -2,6 +2,7 @@ import {
   Planet,
   House,
   Compass,
+  UsersThree,
   Newspaper,
   Bell,
   Alarm,
@@ -18,6 +19,7 @@ import './Sidebar.css'
 
 export type NavigationPage =
   | 'home'
+  | 'events'
   | 'outings'
   | 'articles'
   | 'notifications'
@@ -49,7 +51,8 @@ export default function Sidebar({
 
   const navigation = [
     { id: 'home', label: 'Accueil', icon: House },
-    { id: 'outings', label: 'Explorer', icon: Compass },
+    { id: 'events', label: 'Phénomènes astronomiques', icon: Compass },
+    { id: 'outings', label: 'Sorties et carte', icon: UsersThree },
     { id: 'articles', label: 'Articles', icon: Newspaper },
   ] as const
 
