@@ -4,10 +4,6 @@ package com.orbittrack.backend.event;
 import jakarta.persistence.*;
 import java.time.Instant;
 
-/**
- * Phénomène astronomique.
- * Table créée par V2__create_event.sql.
- */
 @Entity
 @Table(name = "events")
 public class Event {
@@ -66,8 +62,30 @@ public class Event {
             insertable = false, updatable = false)
     private Instant updatedAt;
 
-    protected Event() {
-        // Constructeur requis par JPA
+    protected Event() {}
+
+    public static Event imported(
+            String name,
+            String description,
+            Instant instant,
+            String sourceName,
+            String sourceUrl,
+            String sourceEventId) {
+
+        Event event = new Event();
+        event.name = name;
+        event.type = "LUNAR_PHASE";
+        event.description = description;
+        event.startAt = instant;
+        event.endAt = instant;
+        event.visibilityZone = "GLOBAL";
+        event.status = "SCHEDULED";
+        event.sourceName = sourceName;
+        event.sourceUrl = sourceUrl;
+        event.sourceEventId = sourceEventId;
+        event.demo = false;
+
+        return event;
     }
 
     public Long getId() { return id; }
