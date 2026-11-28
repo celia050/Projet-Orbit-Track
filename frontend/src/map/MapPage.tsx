@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { toPng } from 'html-to-image'
+import { exportMap } from './exportMap'
 import { EventMap } from './EventMap'
 import {
   fetchRecommendedPlaces,
@@ -90,10 +90,7 @@ export function MapPage({ events }: Props) {
     setError(null)
 
     try {
-      const dataUrl = await toPng(exportRef.current, {
-        backgroundColor: '#ffffff',
-        pixelRatio: 2,
-      })
+      const dataUrl = await exportMap(exportRef.current)
 
       const link = document.createElement('a')
       link.download = 'orbit-track-carte.png'
@@ -190,7 +187,7 @@ export function MapPage({ events }: Props) {
           <span>
             <i
               className="map-dot"
-              style={{ background: '#7c3aed' }}
+              style={{ background: '#a78bfa' }}
             />
             Phénomène astronomique
           </span>
@@ -198,7 +195,7 @@ export function MapPage({ events }: Props) {
           <span>
             <i
               className="map-dot"
-              style={{ background: '#16a34a' }}
+              style={{ background: '#22d3ee' }}
             />
             Lieu conseillé
           </span>
@@ -206,7 +203,7 @@ export function MapPage({ events }: Props) {
           <span>
             <i
               className="map-dot"
-              style={{ background: '#dc2626' }}
+              style={{ background: '#f87171' }}
             />
             Phénomène annulé
           </span>
@@ -215,8 +212,8 @@ export function MapPage({ events }: Props) {
             <i
               className="map-dot"
               style={{
-                background: '#ede9fe',
-                border: '1px solid #7c3aed',
+                background: '#30244d',
+                border: '1px solid #a78bfa',
               }}
             />
             Zone de visibilité

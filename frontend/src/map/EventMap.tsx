@@ -49,8 +49,8 @@ export function EventMap({
 
         const color =
           event.status === 'CANCELLED'
-            ? '#dc2626'
-            : '#7c3aed'
+            ? '#f87171'
+            : '#a78bfa'
 
         return (
           <div key={event.id}>
@@ -62,7 +62,7 @@ export function EventMap({
                   pathOptions={{
                     color,
                     fillColor: color,
-                    fillOpacity: 0.08,
+                    fillOpacity: 0.12,
                     weight: 1,
                   }}
                   interactive={false}
@@ -108,7 +108,7 @@ export function EventMap({
           radius={8}
           pathOptions={{
             color: '#ffffff',
-            fillColor: '#16a34a',
+            fillColor: '#22d3ee',
             fillOpacity: 1,
             weight: 2,
           }}

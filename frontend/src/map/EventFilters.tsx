@@ -9,7 +9,7 @@ interface Props {
 
 export function EventFilters({ filters, types, onChange }: Props) {
   return (
-    <div className="form-card">
+    <div className="form-card explorer-filters">
       <h2>Filtrer les phénomènes</h2>
 
       <div className="form-row">

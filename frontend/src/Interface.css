@@ -1,0 +1,56 @@
+/* Harmonisation des pages Orbit Track */
+.app-content { overflow-wrap: anywhere; }
+.app-content .page { max-width: 1280px; }
+.page h1, .admin-articles > h2 { font-size: clamp(26px, 3vw, 38px); letter-spacing: -.04em; }
+.page-intro { color: #a3b5d1; max-width: 780px; }
+.app-content button { transition: background .18s, border-color .18s; }
+.app-content button.primary, .auth-card button[type="submit"] { background: linear-gradient(110deg,#0369a1,#4338ca); border-color: #60a5fa; color: white; }
+.app-content input, .app-content select, .app-content textarea { min-width: 0; max-width: 100%; border: 1px solid #344b70; border-radius: 10px; background: #080f20; color: var(--text-h); padding: 11px 12px; font: inherit; }
+.app-content textarea { resize: vertical; }
+.app-content .card { padding: 22px; }
+.app-content .form-card { padding: 22px; gap: 12px; }
+.card-meta { color: #a3b5d1; font-size: 14px; }
+.card-actions button { font-size: 13px; }
+.tag { background: #182640; }
+.explorer-filters { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: end; }
+.explorer-filters h2 { grid-column: 1/-1; font-size: 18px; margin: 0; }
+.explorer-filters .form-row { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+.explorer-filters > button { justify-self: start; }
+.explorer-toolbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 24px 0; }
+.explorer-toolbar button { display: inline-flex; align-items: center; gap: 7px; }
+.result-count { margin-right: auto; color: #b5c6df; font-size: 14px; }
+.event-grid, .upcoming-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,300px),1fr)); gap: 18px; }
+.app-content .event-card { display: flex; flex-direction: column; gap: 10px; overflow: hidden; }
+.event-card .card-actions { margin-top: auto; padding-top: 12px; }
+.event-art { min-height: 110px; border-radius: 12px; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 18px; color: #c4b5fd; background: radial-gradient(ellipse at 15% 50%,#433878,transparent 70%),linear-gradient(125deg,#101e3a,#090d1c); border: 1px solid #35436a; }
+.event-art span { font-size: 13px; text-align: right; }
+.event-art[data-type="METEOR_SHOWER"] { color: #7dd3fc; background: radial-gradient(ellipse at 15% 50%,#164e63,transparent 70%),#101b32; }
+.app-content .auth-card { max-width: 460px; margin: clamp(24px,7vh,90px) auto; padding: clamp(22px,4vw,40px); gap: 10px; background: radial-gradient(ellipse at top right,#25315b,transparent 65%),#101b32; }
+.auth-card::before { content: '✦  ORBIT TRACK'; color: #7dd3fc; letter-spacing: .18em; font-size: 12px; font-weight: 700; }
+.auth-card h2 { font-size: 30px; }
+.notifications-page .card, .forum-page .card { border-left: 3px solid #344b70; }
+.notifications-page .card.unread { border-left-color: #38bdf8; }
+.notifications-page .card.unread .tag { color: #7dd3fc; }
+.alerts-page .card-list { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,320px),1fr)); }
+.forum-page > button.link { margin-bottom: 18px; }
+.forum-page textarea { width: 100%; }
+.forum-page .card .form-card { margin: 12px 0 0; }
+.article-du-jour, .admin-articles { max-width: 1100px; margin: 0 auto; }
+.article-du-jour { padding: clamp(22px,5vw,56px); border: 1px solid var(--border); border-radius: 22px; background: radial-gradient(ellipse at top right,#24234b,transparent 55%),#101b32; }
+.article-du-jour h2 { color: #7dd3fc; font-size: 13px; text-transform: uppercase; letter-spacing: .15em; }
+.article-du-jour h3 { font-size: clamp(26px,4vw,42px); line-height: 1.2; }
+.article-du-jour p { white-space: pre-wrap; line-height: 1.9; max-width: 78ch; color: var(--text-h); }
+.article-du-jour small { color: var(--text); }
+.draft-row, .article-editor { padding: 20px; border: 1px solid var(--border); border-radius: 14px; background: #101b32; margin: 12px 0; }
+.draft-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.article-editor { display: flex; flex-direction: column; gap: 12px; }
+.article-editor button { align-self: flex-start; }
+.home-page .home-hero { min-height: 360px; }
+.home-upcoming { margin-top: 32px; }
+.upcoming-card { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 20px; text-align: left; background: linear-gradient(135deg,#162744,#10172a); border-radius: 16px; }
+.upcoming-card > span { color: #7dd3fc; font-size: 12px; }
+.upcoming-card strong { font-size: 18px; }
+.upcoming-card small { color: var(--text); }
+@media(max-width:1100px) { .explorer-filters { grid-template-columns: 1fr; } }
+@media(max-width:768px) { .home-page .home-hero { min-height: 340px; } .app-content .card,.app-content .form-card { padding: 16px; } .explorer-filters .form-row { grid-template-columns: 1fr; } .card-actions button { flex: 1 1 auto; } .sidebar:not(.sidebar-open) { visibility: hidden; } }
+@media(prefers-reduced-motion:reduce) { .app-content button { transition: none; } }
