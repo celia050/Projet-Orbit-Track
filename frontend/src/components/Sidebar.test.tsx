@@ -1,0 +1,38 @@
+// @vitest-environment jsdom
+import { afterEach, expect, it, vi } from 'vitest'
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import Sidebar from './Sidebar'
+afterEach(cleanup)
+const props = () => ({ page: 'home' as const, onNavigate: vi.fn(), isAdmin: false, unread: 0, onLogin: vi.fn(), onRegister: vi.fn(), onLogout: vi.fn() })
+it('navigue et ferme le menu mobile', () => {
+  const p = props(); render(<Sidebar {...p} />)
+  expect(screen.getByRole('button', {name:'Accueil'}).getAttribute('aria-current')).toBe('page')
+  fireEvent.click(screen.getByLabelText('Ouvrir le menu'))
+  fireEvent.click(screen.getByLabelText('Fermer le menu'))
+  fireEvent.click(screen.getByLabelText('Ouvrir le menu'))
+  fireEvent.click(screen.getByRole('button',{name:'Explorer'}))
+  expect(p.onNavigate).toHaveBeenCalledWith('outings')
+  expect(screen.getByLabelText('Ouvrir le menu').getAttribute('aria-expanded')).toBe('false')
+  fireEvent.click(screen.getByRole('button',{name:'Articles'}))
+  expect(p.onNavigate).toHaveBeenCalledWith('articles')
+  fireEvent.click(screen.getByRole('button',{name:/ORBIT TRACK/}))
+  expect(p.onNavigate).toHaveBeenCalledWith('home')
+  fireEvent.click(screen.getByRole('button',{name:'Se connecter'}))
+  fireEvent.click(screen.getByRole('button',{name:'Créer un compte'}))
+  expect(p.onLogin).toHaveBeenCalledOnce(); expect(p.onRegister).toHaveBeenCalledOnce()
+  expect(screen.queryByText('Mes alertes')).toBeNull()
+})
+it('affiche les droits et notifications du membre', () => {
+  const p=props(); const {rerender}=render(<Sidebar {...p} userName="Test" unread={3} page="notifications" />)
+  expect(screen.getByText('Observateur')).toBeTruthy()
+  expect(screen.getByText('3')).toBeTruthy()
+  expect(screen.queryByText('Gestion des articles')).toBeNull()
+  fireEvent.click(screen.getByRole('button',{name:'Mes alertes'}))
+  expect(p.onNavigate).toHaveBeenCalledWith('alerts')
+  rerender(<Sidebar {...p} userName="Test" isAdmin page="admin" />)
+  expect(screen.getByText('Administrateur')).toBeTruthy()
+  fireEvent.click(screen.getByRole('button',{name:'Gestion des articles'}))
+  expect(p.onNavigate).toHaveBeenCalledWith('admin')
+  fireEvent.click(screen.getByRole('button',{name:'Déconnexion'}))
+  expect(p.onLogout).toHaveBeenCalledOnce()
+})
