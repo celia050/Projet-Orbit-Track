@@ -5,6 +5,8 @@ import ArticleDuJour from './components/ArticleDuJour'
 import AdminArticles from './components/AdminArticles'
 import Sidebar, { type NavigationPage } from './components/Sidebar'
 import HomePage from './components/HomePage'
+import WeatherPage from './planning/WeatherPage'
+import CalendarPage from './planning/CalendarPage'
 import EventsPage from './events/EventsPage'
 import { AlertsPage } from './sorties/AlertsPage'
 import { ForumView } from './sorties/ForumView'
@@ -23,6 +25,7 @@ function App() {
   const { user, loading, isAdmin, logout } = useAuth()
   const [mode, setMode] = useState<AuthMode>(null)
   const [page, setPage] = useState<NavigationPage>('home')
+  const [calendarDay, setCalendarDay] = useState('')
 
   // Sortie dont le forum est ouvert (feature 8).
   const [forumOuting, setForumOuting] = useState<Outing | null>(null)
@@ -53,6 +56,7 @@ function App() {
   }, [user, unreadKey])
 
   function go(next: NavigationPage) {
+    setCalendarDay('')
     setPage(next)
     setForumOuting(null)
     setMode(null)
@@ -111,9 +115,14 @@ function App() {
 
             {/* Phénomènes astronomiques */}
             {showPages && page === 'events' && (
-              <EventsPage />
+              <EventsPage onOpenCalendar={day => {
+                go('calendar')
+                setCalendarDay(day)
+              }} />
             )}
 
+            {showPages && page === 'weather' && <WeatherPage />}
+            {showPages && user && page === 'calendar' && <CalendarPage initialDay={calendarDay} />}
             {/* Notifications */}
             {showPages && user && page === 'notifications' && (
               <NotificationsPage
@@ -152,7 +161,7 @@ function App() {
 
             {/* Retour à l'accueil si la page nécessite une autorisation */}
             {showPages &&
-              ((!user && (page === 'notifications' || page === 'alerts')) ||
+              ((!user && (page === 'notifications' || page === 'alerts' || page === 'calendar')) ||
                 (page === 'admin' && (!user || !isAdmin))) && (
                 <HomePage
                   onNavigate={go}

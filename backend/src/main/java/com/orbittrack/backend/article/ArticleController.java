@@ -61,9 +61,16 @@ public class ArticleController {
     // Générer automatiquement un brouillon
     @PostMapping("/api/admin/articles/generate")
     @ResponseStatus(HttpStatus.CREATED)
-    public Article generateArticle() {
-        return generationService.generateDraft();
+    public Article generateArticle(
+            @RequestBody(required = false) GenerationRequest request) {
+        if (request == null) {
+            return generationService.generateDraft();
+        }
+        return generationService.generateDraft(
+                request.mode(), request.topic());
     }
+
+    public record GenerationRequest(String mode, String topic) {}
 
     // Modifier un brouillon
     @PutMapping("/api/admin/articles/{id}")

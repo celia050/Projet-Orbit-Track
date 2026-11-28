@@ -10,6 +10,11 @@ type Article = {
 }
 
 function AdminArticles() {
+  const [tab, setTab] = useState('DRAFT')
+  const [mode, setMode] = useState('random')
+  const [theme, setTheme] = useState('planets')
+  const [topic, setTopic] = useState('')
+  const [generating, setGenerating] = useState(false)
   const [articles, setArticles] = useState<Article[]>([])
   const [selected, setSelected] = useState<Article | null>(null)
   const [loading, setLoading] = useState(true)
@@ -19,7 +24,7 @@ function AdminArticles() {
 
   const loadDrafts = useCallback(async () => {
     try {
-      const response = await authFetch('/api/admin/articles/drafts')
+      const response = await authFetch('/api/admin/articles')
 
       if (!response.ok) {
         throw new Error('Impossible de récupérer les brouillons.')
@@ -38,7 +43,7 @@ function AdminArticles() {
   useEffect(() => {
     let cancelled = false
 
-    authFetch('/api/admin/articles/drafts')
+    authFetch('/api/admin/articles')
       .then(async (response) => {
         if (!response.ok) {
           throw new Error('Impossible de récupérer les brouillons.')
@@ -104,6 +109,10 @@ function AdminArticles() {
     setMessage('')
 
     try {
+      if (action === 'publish') {
+        const saved = await authFetch(`/api/admin/articles/${selected.id}`, {method:'PUT',body:JSON.stringify(selected)})
+        if (!saved.ok) throw new Error('Sauvegarde impossible')
+      }
       const response = await authFetch(
         `/api/admin/articles/${selected.id}/${action}`,
         { method: 'POST' },
@@ -127,25 +136,112 @@ function AdminArticles() {
     }
   }
 
+  async function generate() {
+    if (busy) return
+    setBusy(true)
+    setGenerating(true)
+    setError('')
+    setMessage('')
+    try {
+      const r = await authFetch('/api/admin/articles/generate', {
+        method: 'POST',
+        signal: AbortSignal.timeout(110000),
+        body: JSON.stringify({
+          mode,
+          topic: mode === 'theme' ? theme : mode === 'custom' ? topic : ''
+        })
+      })
+      if (!r.ok) {
+        throw new Error(r.status === 409
+          ? 'Aucun nouveau sujet disponible. Choisissez un autre mode.'
+          : 'Génération impossible.')
+      }
+      const article = await r.json() as Article
+      setTab('DRAFT')
+      await loadDrafts()
+      setSelected(article)
+      setMessage('Brouillon généré. Vérifiez son contenu avant publication.')
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Génération impossible.')
+    } finally {
+      setBusy(false)
+      setGenerating(false)
+    }
+  }
   return (
     <section className="admin-articles">
-      <h2>Administration des articles</h2>
+      <span className="events-eyebrow">ESPACE ÉDITORIAL</span>
+      <h1>Gestion des articles</h1>
+      <p>Générez, vérifiez et publiez les découvertes astronomiques.</p>
+
+      <div className="form-card ai-generation-card">
+        <h2>✦ Générer un article avec l'IA</h2>
+        <p>Assistant éditorial Orbit Track · Ollama</p>
+        <label>Mode de génération
+          <select value={mode} disabled={busy}
+            onChange={e => setMode(e.target.value)}>
+            <option value="random">Sujet aléatoire</option>
+            <option value="theme">Par thématique</option>
+            <option value="event">Phénomène réel à venir</option>
+            <option value="custom">Sujet personnalisé</option>
+          </select>
+        </label>
+
+        {mode === 'theme' && <label>Thématique
+          <select value={theme} disabled={busy}
+            onChange={e => setTheme(e.target.value)}>
+            <option value="planets">Planètes et système solaire</option>
+            <option value="stars">Étoiles et constellations</option>
+            <option value="galaxies">Galaxies et nébuleuses</option>
+            <option value="blackholes">Trous noirs</option>
+            <option value="moon">Lune et éclipses</option>
+            <option value="space">Exploration spatiale</option>
+            <option value="exo">Exoplanètes</option>
+            <option value="comets">Comètes et astéroïdes</option>
+          </select>
+        </label>}
+
+        {mode === 'custom' && <label>Sujet souhaité
+          <input value={topic} maxLength={200} disabled={busy}
+            onChange={e => setTopic(e.target.value)}
+            placeholder="Pourquoi le ciel est-il noir dans l'espace ?"/>
+        </label>}
+
+        <p className="ai-validation-note">
+          Validation humaine obligatoire avant publication.
+        </p>
+
+        <button className="primary"
+          disabled={busy || (mode === 'custom' && !topic.trim())}
+          onClick={() => void generate()}>
+          {generating ? "L'IA rédige votre article…" : '✦ Générer le brouillon'}
+        </button>
+
+        {generating && <div className="ai-progress" role="status">
+          <div className="ai-progress-track"><span/></div>
+          <p>Rédaction en cours. Cela peut prendre plusieurs dizaines de secondes.</p>
+        </div>}
+      </div>
+      <div className="map-actions">{['DRAFT','PUBLISHED','REJECTED'].map((status,i)=><button key={status} aria-pressed={tab===status} onClick={()=>{setTab(status);setSelected(null)}}>{['Brouillons','Publiés','Rejetés'][i]} ({articles.filter(a=>a.status===status).length})</button>)}</div>
 
       {loading && <p>Chargement des brouillons...</p>}
       {error && <p role="alert">{error}</p>}
       {message && <p role="status">{message}</p>}
 
-      {!loading && articles.length === 0 && (
-        <p>Aucun article en attente de validation.</p>
+      {!loading && articles.filter(a=>a.status===tab).length === 0 && (
+        <p>Aucun article dans cette catégorie.</p>
       )}
 
-      <h3>Brouillons en attente</h3>
+      <h3>{tab==='DRAFT'?'Brouillons en attente':tab==='PUBLISHED'?'Articles publiés':'Articles rejetés'}</h3>
 
-      {articles.map((article) => (
+      {articles.filter(a=>a.status===tab).map((article) => (
         <div key={article.id} className="draft-row">
-          <strong>{article.title}</strong>
+          <div>
+            <strong>{article.title}</strong>
+            <p>{new Date(article.articleDate + 'T12:00:00').toLocaleDateString('fr-FR')}</p>
+          </div>
           {' — '}
-          <button
+          {tab==='DRAFT' && <button
             type="button"
             disabled={busy}
             onClick={() => {
@@ -154,7 +250,7 @@ function AdminArticles() {
             }}
           >
             Modifier / Valider
-          </button>
+          </button>}
         </div>
       ))}
 

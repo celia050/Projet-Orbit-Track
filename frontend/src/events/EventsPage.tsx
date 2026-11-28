@@ -1,5 +1,7 @@
 
 import { useEffect, useState } from 'react'
+import AddToCalendar from '../planning/AddToCalendar'
+import WeatherPage from '../planning/WeatherPage'
 import './EventsPage.css'
 
 const API = ''
@@ -13,6 +15,8 @@ type Event = {
   endAt: string
   visibilityZone: string
   status: string
+  latitude?: number | null
+  longitude?: number | null
   demo: boolean
 }
 
@@ -65,7 +69,7 @@ async function fetchJson<T>(
   return response.json() as Promise<T>
 }
 
-export default function EventsPage() {
+export default function EventsPage({ onOpenCalendar }: { onOpenCalendar?: (day: string) => void } = {}) {
   const [events, setEvents] = useState<Event[]>([])
   const [page, setPage] = useState(0)
   const [totalPages, setTotalPages] = useState(0)
@@ -447,6 +451,8 @@ export default function EventsPage() {
             </span>
 
             <h2>{selected.name}</h2>
+            <AddToCalendar key={selected.id} id={selected.id} title={selected.name} start={selected.startAt} onOpenCalendar={onOpenCalendar} />
+            {selected.latitude != null && selected.longitude != null && <details><summary>Conditions météo</summary><WeatherPage initialLat={selected.latitude} initialLon={selected.longitude} initialLabel={selected.visibilityZone} day={new Date(selected.startAt).toLocaleDateString('sv-SE',{timeZone:'Europe/Paris'})}/></details>}
 
             <p>{selected.description}</p>
 
