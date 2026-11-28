@@ -81,7 +81,7 @@ describe('Magazine astronomique', () => {
     expect(screen.getByRole('link')).toHaveAttribute(
       'href', 'https://science.nasa.gov/moon/'
     )
-    fireEvent.click(screen.getByRole('button', { name: /Fermer/ }))
+    fireEvent.click(screen.getByRole('button', { name: /^Fermer ✕$/ }))
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
   })
 

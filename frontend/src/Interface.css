@@ -467,3 +467,25 @@
     width: 100%;
   }
 }
+
+.magazine-backdrop-close {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  cursor: default;
+}
+
+.magazine-backdrop-close:hover {
+  background: transparent;
+  box-shadow: none;
+}
+
+.magazine-reader {
+  position: relative;
+  z-index: 1;
+}

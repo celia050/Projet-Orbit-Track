@@ -86,9 +86,12 @@ export default function ArticleDuJour() {
       </article>
     })}
 
-    {selected && <div className="magazine-backdrop" onClick={() => setSelected(null)}>
+    {selected && <div className="magazine-backdrop">
+        <button type="button" className="magazine-backdrop-close"
+          aria-label="Fermer la fenêtre de lecture"
+          onClick={() => setSelected(null)}/>
       <article className="magazine-reader" role="dialog" aria-modal="true"
-        aria-label={selected.title} onClick={e => e.stopPropagation()}>
+        aria-label={selected.title}>
         <button onClick={() => setSelected(null)}>Fermer ✕</button>
         <small>{formatDate(selected)}</small>
         <h1>{selected.title}</h1>
