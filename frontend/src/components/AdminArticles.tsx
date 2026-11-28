@@ -142,7 +142,7 @@ function AdminArticles() {
       <h3>Brouillons en attente</h3>
 
       {articles.map((article) => (
-        <div key={article.id}>
+        <div key={article.id} className="draft-row">
           <strong>{article.title}</strong>
           {' — '}
           <button
@@ -181,7 +181,7 @@ function AdminArticles() {
             }
           />
 
-          <button type="button" disabled={busy} onClick={saveDraft}>
+          <button type="button" className="primary" disabled={busy} onClick={saveDraft}>
             Enregistrer
           </button>
 

@@ -61,7 +61,7 @@ export function NotificationsPage({ onUnreadChange }: NotificationsPageProps) {
   const hasUnread = items?.some((n) => !n.read) ?? false
 
   return (
-    <section className="page">
+    <section className="page notifications-page">
       <h1>Mes notifications</h1>
       <p className="page-intro">
         Vous êtes prévenu ici quand une sortie à laquelle vous êtes inscrit change d’horaire ou est

@@ -96,7 +96,7 @@
   gap: 18px;
 }
 
-.event-card {
+.events-page .event-card {
   display: flex;
   flex-direction: column;
   min-height: 260px;
@@ -107,15 +107,15 @@
   box-shadow: var(--shadow);
 }
 
-.event-card-top,
-.event-card-bottom {
+.events-page .event-card-top,
+.events-page .event-card-bottom {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 10px;
 }
 
-.event-type {
+.events-page .event-type {
   display: inline-block;
   padding: 5px 9px;
   background: var(--accent-bg);
@@ -125,36 +125,36 @@
   font-weight: 700;
 }
 
-.event-demo {
+.events-page .event-demo {
   font-size: 11px;
   color: var(--text);
 }
 
-.event-card h2 {
+.events-page .event-card h2 {
   margin: 18px 0 10px;
   font-size: 20px;
   color: var(--text-h);
 }
 
-.event-date {
+.events-page .event-date {
   font-size: 13px;
   font-weight: 600;
 }
 
-.event-description {
+.events-page .event-description {
   font-size: 14px;
   line-height: 1.6;
   flex: 1;
 }
 
-.event-card-bottom {
+.events-page .event-card-bottom {
   margin-top: 18px;
   padding-top: 16px;
   border-top: 1px solid var(--border);
   font-size: 12px;
 }
 
-.event-card-bottom button {
+.events-page .event-card-bottom button {
   font-size: 12px;
 }
 
@@ -175,7 +175,7 @@
   text-align: center;
 }
 
-.event-modal-backdrop {
+.events-page .event-modal-backdrop {
   position: fixed;
   inset: 0;
   z-index: 100;
@@ -186,7 +186,7 @@
   padding: 20px;
 }
 
-.event-modal {
+.events-page .event-modal {
   width: min(100%, 650px);
   max-height: 85vh;
   overflow-y: auto;
@@ -197,15 +197,15 @@
   color: var(--text-h);
 }
 
-.event-modal h2 {
+.events-page .event-modal h2 {
   margin: 15px 0;
 }
 
-.event-close {
+.events-page .event-close {
   float: right;
 }
 
-.event-details {
+.events-page .event-details {
   display: grid;
   grid-template-columns: 90px 1fr;
   gap: 12px;
@@ -213,21 +213,21 @@
   border-bottom: 1px solid var(--border);
 }
 
-.event-details dt {
+.events-page .event-details dt {
   font-weight: 700;
 }
 
-.event-details dd {
+.events-page .event-details dd {
   margin: 0;
 }
 
-.recommended-places {
+.events-page .recommended-places {
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 
-.recommended-place {
+.events-page .recommended-place {
   display: flex;
   flex-direction: column;
   gap: 5px;
@@ -236,7 +236,7 @@
   border-radius: 10px;
 }
 
-.recommended-place small,
+.events-page .recommended-place small,
 .events-disclaimer {
   font-size: 12px;
   opacity: 0.7;
@@ -267,7 +267,7 @@
     grid-template-columns: 1fr;
   }
 
-  .event-card-bottom {
+  .events-page .event-card-bottom {
     flex-wrap: wrap;
   }
 }

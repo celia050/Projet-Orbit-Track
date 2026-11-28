@@ -294,3 +294,66 @@ button.link {
   gap: 12px;
   margin-top: 16px;
 }
+
+/* Nouvelle interface Orbit Track */
+
+.app-layout {
+  min-height: 100dvh;
+  width: 100%;
+}
+
+.app-content {
+  margin-left: 260px;
+  min-height: 100dvh;
+  min-width: 0;
+  padding: 32px;
+}
+
+.app-content .page {
+  max-width: 1400px;
+}
+
+.app-content .card,
+.app-content .form-card,
+.app-content .auth-card {
+  background: linear-gradient(
+    145deg,
+    rgba(16, 27, 50, 0.9),
+    rgba(10, 16, 32, 0.85)
+  );
+  border-color: var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+
+.app-content .card.unread {
+  background: var(--accent-bg);
+  border-color: var(--accent-border);
+}
+
+.app-content .tag-ok {
+  color: #4ade80;
+  border-color: rgba(74, 222, 128, 0.4);
+}
+
+.app-content .tag-danger {
+  color: #f87171;
+  border-color: rgba(248, 113, 113, 0.4);
+}
+
+.app-content .auth-error {
+  color: #f87171;
+}
+
+@media (max-width: 1024px) {
+  .app-content {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .app-content {
+    margin-left: 0;
+    padding: 80px 16px 24px;
+  }
+}

@@ -154,7 +154,7 @@ export function AlertsPage() {
   }
 
   return (
-    <section className="page">
+    <section className="page alerts-page">
       <h1>Mes alertes</h1>
       <p className="page-intro">
         Soyez prévenu dès qu’un phénomène correspond à vos critères. Choisissez au moins un critère ;
