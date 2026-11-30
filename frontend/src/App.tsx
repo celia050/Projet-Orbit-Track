@@ -3,15 +3,20 @@ import { LoginForm, RegisterForm } from './auth/AuthForms'
 import { useAuth } from './auth/useAuth'
 import ArticleDuJour from './components/ArticleDuJour'
 import AdminArticles from './components/AdminArticles'
+import Sidebar, { type NavigationPage } from './components/Sidebar'
+import HomePage from './components/HomePage'
+import WeatherPage from './planning/WeatherPage'
+import CalendarPage from './planning/CalendarPage'
+import EventsPage from './events/EventsPage'
 import { AlertsPage } from './sorties/AlertsPage'
 import { ForumView } from './sorties/ForumView'
 import { NotificationsPage } from './sorties/NotificationsPage'
 import { OutingsPage } from './sorties/OutingsPage'
 import { fetchUnreadCount, type Outing } from './sorties/api'
 import './App.css'
+import './Interface.css'
 
 type AuthMode = 'login' | 'register' | null
-type Page = 'outings' | 'notifications' | 'alerts'
 
 /** Le nombre de notifications non lues est rafraîchi toutes les minutes. */
 const UNREAD_REFRESH_MS = 60_000
@@ -19,7 +24,8 @@ const UNREAD_REFRESH_MS = 60_000
 function App() {
   const { user, loading, isAdmin, logout } = useAuth()
   const [mode, setMode] = useState<AuthMode>(null)
-  const [page, setPage] = useState<Page>('outings')
+  const [page, setPage] = useState<NavigationPage>('home')
+  const [calendarDay, setCalendarDay] = useState('')
 
   // Sortie dont le forum est ouvert (feature 8).
   const [forumOuting, setForumOuting] = useState<Outing | null>(null)
@@ -49,7 +55,8 @@ function App() {
     }
   }, [user, unreadKey])
 
-  function go(next: Page) {
+  function go(next: NavigationPage) {
+    setCalendarDay('')
     setPage(next)
     setForumOuting(null)
     setMode(null)
@@ -57,123 +64,115 @@ function App() {
 
   function handleLogout() {
     logout()
-    go('outings')
+    setUnread(0)
+    go('home')
   }
 
   const showPages = user !== null || mode === null
 
   return (
-    <>
-      <header className="topbar">
-        <span className="brand">Orbit Track</span>
+    <div className="app-layout">
+      {!loading && (
+        <Sidebar
+          page={page}
+          onNavigate={go}
+          userName={user?.displayName}
+          isAdmin={isAdmin}
+          unread={user ? unread : 0}
+          onLogin={() => setMode('login')}
+          onRegister={() => setMode('register')}
+          onLogout={handleLogout}
+        />
+      )}
 
-        {user && (
-          <nav className="mainnav" aria-label="Menu principal">
-            <button
-              type="button"
-              aria-current={page === 'outings' ? 'page' : undefined}
-              onClick={() => go('outings')}
-            >
-              Sorties
-            </button>
-
-            <button
-              type="button"
-              aria-current={page === 'notifications' ? 'page' : undefined}
-              onClick={() => go('notifications')}
-            >
-              Notifications
-              {unread > 0 && <span className="counter">{unread}</span>}
-            </button>
-
-            <button
-              type="button"
-              aria-current={page === 'alerts' ? 'page' : undefined}
-              onClick={() => go('alerts')}
-            >
-              Mes alertes
-            </button>
-          </nav>
-        )}
-
-        <nav className="account" aria-label="Compte">
-          {loading ? null : user ? (
-            <>
-              <span>
-                Bonjour <strong>{user.displayName}</strong>
-                {isAdmin && <span className="badge">Admin</span>}
-              </span>
-
-              <button type="button" onClick={handleLogout}>
-                Se déconnecter
-              </button>
-            </>
-          ) : (
-            <>
-              <button type="button" onClick={() => setMode('login')}>
-                Se connecter
-              </button>
-
-              <button
-                type="button"
-                className="primary"
-                onClick={() => setMode('register')}
-              >
-                Créer un compte
-              </button>
-            </>
-          )}
-        </nav>
-      </header>
-
-      <main className="content">
-        {!user && mode === 'login' && (
-          <LoginForm
-            onSuccess={() => setMode(null)}
-            onSwitch={() => setMode('register')}
-          />
-        )}
-
-        {!user && mode === 'register' && (
-          <RegisterForm
-            onSuccess={() => setMode(null)}
-            onSwitch={() => setMode('login')}
-          />
-        )}
-
-        {/* Notifications */}
-        {showPages && user && page === 'notifications' && (
-          <NotificationsPage
-            onUnreadChange={() => setUnreadKey((k) => k + 1)}
-          />
-        )}
-
-        {/* Alertes */}
-        {showPages && user && page === 'alerts' && <AlertsPage />}
-
-        {/* Sorties et forum */}
-        {showPages && (!user || page === 'outings') &&
-          (user && forumOuting ? (
-            <ForumView
-              outing={forumOuting}
-              onBack={() => setForumOuting(null)}
-            />
-          ) : (
-            <>
-              <OutingsPage
-                onLoginRequired={() => setMode('login')}
-                onOpenForum={setForumOuting}
+      <main className="content app-content">
+        {loading ? (
+          <p>Chargement...</p>
+        ) : (
+          <>
+            {!user && mode === 'login' && (
+              <LoginForm
+                onSuccess={() => setMode(null)}
+                onSwitch={() => setMode('register')}
               />
+            )}
 
-              {/* Feature 15 : Article du jour */}
+            {!user && mode === 'register' && (
+              <RegisterForm
+                onSuccess={() => setMode(null)}
+                onSwitch={() => setMode('login')}
+              />
+            )}
+
+            {/* Page d'accueil */}
+            {showPages && page === 'home' && (
+              <HomePage
+                onNavigate={go}
+                isAuthenticated={user !== null}
+                onLogin={() => setMode('login')}
+              />
+            )}
+
+            {/* Phénomènes astronomiques */}
+            {showPages && page === 'events' && (
+              <EventsPage onOpenCalendar={day => {
+                go('calendar')
+                setCalendarDay(day)
+              }} />
+            )}
+
+            {showPages && page === 'weather' && <WeatherPage />}
+            {showPages && user && page === 'calendar' && <CalendarPage initialDay={calendarDay} />}
+            {/* Notifications */}
+            {showPages && user && page === 'notifications' && (
+              <NotificationsPage
+                onUnreadChange={() => setUnreadKey((k) => k + 1)}
+              />
+            )}
+
+            {/* Alertes */}
+            {showPages && user && page === 'alerts' && (
+              <AlertsPage />
+            )}
+
+            {/* Sorties, carte et forum */}
+            {showPages && page === 'outings' &&
+              (user && forumOuting ? (
+                <ForumView
+                  outing={forumOuting}
+                  onBack={() => setForumOuting(null)}
+                />
+              ) : (
+                <OutingsPage
+                  onLoginRequired={() => setMode('login')}
+                  onOpenForum={setForumOuting}
+                />
+              ))}
+
+            {/* Feature 15 : Article du jour */}
+            {showPages && page === 'articles' && (
               <ArticleDuJour />
+            )}
 
-              {/* Gestion des articles réservée aux administrateurs */}
-              {isAdmin && <AdminArticles />}
-            </>
-          ))}
+            {/* Gestion des articles réservée aux administrateurs */}
+            {showPages && user && isAdmin && page === 'admin' && (
+              <AdminArticles />
+            )}
+
+            {/* Retour à l'accueil si la page nécessite une autorisation */}
+            {showPages &&
+              ((!user && (page === 'notifications' || page === 'alerts' || page === 'calendar')) ||
+                (page === 'admin' && (!user || !isAdmin))) && (
+                <HomePage
+                  onNavigate={go}
+                  isAuthenticated={user !== null}
+                  onLogin={() => setMode('login')}
+                />
+              )}
+          </>
+        )}
       </main>
-    </>
+    </div>
   )
 }
 

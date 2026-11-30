@@ -90,7 +90,7 @@ export function ForumView({ outing, onBack }: ForumViewProps) {
   }
 
   return (
-    <section className="page">
+    <section className="page forum-page">
       <button type="button" className="link" onClick={onBack}>
         ← Retour aux sorties
       </button>

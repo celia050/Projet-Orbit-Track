@@ -1,0 +1,198 @@
+.map-page {
+  max-width: 1000px;
+  margin: 24px auto;
+  text-align: left;
+}
+
+.orbit-map {
+  width: 100%;
+  height: 500px;
+  border-radius: 10px;
+  z-index: 0;
+  background: #e5e7eb;
+}
+
+.map-export {
+  padding: 16px;
+  background: #ffffff;
+  color: #1f2937;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 16px;
+  font-size: 14px;
+}
+
+.map-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.map-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.map-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.map-source {
+  margin-top: 12px;
+  font-size: 12px;
+}
+
+@media (max-width: 600px) {
+  .orbit-map {
+    height: 350px;
+  }
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  .map-export,
+  .map-export * {
+    visibility: visible;
+  }
+
+  .map-export {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    box-sizing: border-box;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .map-export .leaflet-control-zoom {
+    display: none;
+  }
+}
+
+/* Refonte graphique de la carte astronomique */
+
+.map-page {
+  max-width: none;
+  margin: 24px 0;
+}
+
+.map-export {
+  padding: 20px;
+  background: #101b32;
+  color: #a3b5d1;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+
+.map-export h2 {
+  color: #e8f0ff;
+  font-size: 20px;
+  margin-bottom: 16px;
+}
+
+.orbit-map {
+  height: clamp(350px, 60vh, 650px);
+  background: #080e1c;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.map-legend {
+  padding: 16px;
+  background: rgba(5, 9, 20, 0.5);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.map-dot {
+  box-shadow: 0 0 8px currentColor;
+}
+
+.map-source {
+  color: #8297b8;
+  overflow-wrap: anywhere;
+}
+
+.orbit-map .leaflet-popup-content-wrapper,
+.orbit-map .leaflet-popup-tip {
+  background: #101b32;
+  color: #e8f0ff;
+}
+
+.orbit-map .leaflet-popup-content p {
+  color: #a3b5d1;
+  margin: 8px 0;
+}
+
+.orbit-map .leaflet-popup-content button {
+  margin-top: 10px;
+  background: var(--accent-bg);
+  border-color: var(--accent-border);
+  color: #7dd3fc;
+}
+
+.orbit-map .leaflet-bar a {
+  background: #101b32;
+  color: #e8f0ff;
+  border-color: var(--border);
+}
+
+.orbit-map .leaflet-bar a:hover {
+  background: #203453;
+}
+
+.orbit-map .leaflet-control-attribution {
+  background: rgba(5, 9, 20, 0.85);
+  color: #a3b5d1;
+}
+
+.orbit-map .leaflet-control-attribution a {
+  color: #7dd3fc;
+}
+
+@media (max-width: 600px) {
+  .map-export {
+    padding: 10px;
+  }
+
+  .orbit-map {
+    height: 350px;
+  }
+}
+
+@media print {
+  .map-export {
+    box-shadow: none;
+  }
+
+  .sidebar,
+  .mobile-menu {
+    display: none !important;
+  }
+}
+
+/* Fond OpenStreetMap adapté au thème sombre */
+
+.orbit-map .leaflet-tile-pane {
+  filter: invert(100%)
+          hue-rotate(180deg)
+          brightness(95%)
+          contrast(90%)
+          saturate(65%);
+}

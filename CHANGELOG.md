@@ -3,6 +3,22 @@
 Toutes les évolutions notables du projet sont listées ici.
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et les versions suivent [SemVer](https://semver.org/lang/fr/).
 
+## [1.0.0] - 2026-11-30
+
+Version finale (rendu final). Les 18 features sont livrées.
+
+### Ajouté
+
+- **Phénomènes (features 1 à 6, Ritej)** : explorateur avec filtres, pagination et recherche géographique (100 km), fiche détaillée, lieux d'observation conseillés avec score (pollution lumineuse, accès, distance), API d'administration des lieux (migration V20), import quotidien des phases de la Lune (MoonPhases) sans doublon, copies fraîche et de secours dans Redis.
+- **Sorties collectives (features 7 à 11, Selma)** : inscription aux sorties (V10), forum par sortie avec modération et pagination (V11), anti-spam (débit, doublons, liens), notifications de changement d'horaire ou d'annulation (V12), alertes par type, mot-clé, période ou lieu (V13) ; plages de migrations par membre et Flyway `out-of-order`.
+- **Se préparer et apprendre (features 13 à 18, Celia)** : carte Leaflet avec zones de visibilité, lieux conseillés, impression et export PNG ; export `.ics` ; magazine d'articles générés par IA locale (Ollama, 4 modes, relecture admin, V30) ; calendrier personnel (V31) et météo astronomique (Open-Meteo, Géoplateforme, cache Redis) ; nouvelle interface.
+- **Qualité** : SonarCloud, couverture JaCoCo et Vitest dans la CI.
+- **Documentation** : dossier final (`doc/dossier-final.md` et `.pdf`), slides de présentation (`Presentation/Orbit-Track-presentation.pdf`), captures du site (`doc/captures`).
+
+### Modifié
+
+- La feature 18, prévue pour la supervision technique, est remplacée par le calendrier personnel et la météo astronomique.
+
 ## [0.1.0] - 2026-11-18
 
 Première version intermédiaire (rendu 2).
@@ -17,3 +33,4 @@ Première version intermédiaire (rendu 2).
 - README avec la répartition des features et l'organisation Git ; dossier de projet mis à jour (`doc/dossier-lancement.md`).
 
 [0.1.0]: https://github.com/celia050/Projet-Orbit-Track/releases/tag/v0.1.0
+[1.0.0]: https://github.com/celia050/Projet-Orbit-Track/releases/tag/v1.0.0
