@@ -56,7 +56,7 @@ export function OutingsPage({ onLoginRequired, onOpenForum }: OutingsPageProps) 
 
   const filteredOutings = filterEvents(outings ?? [], filters)
   const filteredMapEvents = synchronizeMapEvents(mapEvents, filteredOutings)
-  const eventTypes = [...new Set((outings ?? []).map((o) => o.type))].sort()
+  const eventTypes = [...new Set((outings ?? []).map((o) => o.type))].sort((a, b) => a.localeCompare(b))
 
   // Recharge quand on se connecte ou se déconnecte (le champ « participating » change).
   useEffect(() => {
